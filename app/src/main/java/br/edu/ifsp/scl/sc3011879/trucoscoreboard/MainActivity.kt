@@ -31,29 +31,71 @@ class MainActivity : AppCompatActivity() {
 
         binding.umPontoABt.setOnClickListener {
             pontosA++
+
             binding.pontosATv.text = "Equipe A: $pontosA"
+            verificarPartida()
         }
 
         binding.tresPontosABt.setOnClickListener {
             pontosA += 3
+
             binding.pontosATv.text = "Equipe A: $pontosA"
+            verificarPartida()
         }
 
         binding.umPontoBBt.setOnClickListener {
             pontosB++
+
             binding.pontosBTv.text = "Equipe B: $pontosB"
+            verificarPartida()
         }
 
         binding.tresPontosBBt.setOnClickListener {
             pontosB += 3
+
             binding.pontosBTv.text = "Equipe B: $pontosB"
+            verificarPartida()
         }
 
         binding.reiniciarBt.setOnClickListener {
             pontosA = 0
             pontosB = 0
+
             binding.pontosATv.text = "Equipe A: 0"
             binding.pontosBTv.text = "Equipe B: 0"
+            binding.mensagemTv.text = ""
+            binding.umPontoABt.isEnabled = true
+
+            binding.tresPontosABt.isEnabled = true
+            binding.umPontoBBt.isEnabled = true
+            binding.tresPontosBBt.isEnabled = true
+        }
+    }
+
+    private fun verificarPartida() {
+        if (pontosA >= 12) {
+            binding.mensagemTv.text = "Equipe A venceu!"
+        } else if (pontosB >= 12) {
+            binding.mensagemTv.text = "Equipe B venceu!"
+        } else if (pontosA == 11 && pontosB == 11) {
+            binding.mensagemTv.text = "As duas equipes estão na mão de 11"
+        } else if (pontosA == 11) {
+            binding.mensagemTv.text = "Equipe A está na mão de 11"
+        } else if (pontosB == 11) {
+            binding.mensagemTv.text = "Equipe B está na mão de 11"
+        } else {
+            binding.mensagemTv.text = ""
+        }
+
+        if (pontosA >= 12 || pontosB >= 12) {
+            binding.umPontoABt.isEnabled = false
+
+            binding.tresPontosABt.isEnabled = false
+
+            binding.umPontoBBt.isEnabled = false
+
+
+            binding.tresPontosBBt.isEnabled = false
         }
     }
 }
